@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FRIENDSHIP.exe</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf4ef;background:radial-gradient(ellipse at top,#112923,#050909 65%) fixed;font:17px/1.55 system-ui,sans-serif}
+header{padding:14px 5vw;border-bottom:1px solid #244338;color:#64ffa9;display:flex;justify-content:space-between;align-items:center;gap:12px;font:14px monospace}
+main{width:min(94%,720px);margin:auto;padding:6vh 12px 40px}section[hidden],button[hidden],p[hidden],div[hidden]{display:none}section{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+h1,h2{line-height:1.1;margin:12px 0}h1{font-size:clamp(36px,9vw,82px)}h2{font-size:clamp(28px,6vw,46px)}.gold{color:#ffdb92}.tag,pre{font:14px/1.7 monospace;color:#64ffa9}pre{white-space:pre-wrap}
+.panel,dialog{border:1px solid #30594a;border-radius:20px;background:#0b1512;padding:clamp(16px,4vw,30px);color:#eaf4ef}
+button,input{font:inherit;border:1px solid #3b8863;border-radius:10px;padding:10px 14px;max-width:100%;color:inherit;background:#11251c}button{cursor:pointer}button:hover,button:focus-visible{border-color:#64ffa9}button:active{transform:scale(.97)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px;margin:18px 0}.slot{min-height:84px;font:14px/1.4 monospace}.slot.next{border-color:#64ffa9;box-shadow:0 0 18px #64ffa930}.slot.open{color:#ffdb92}
+dialog{width:min(94vw,565px);max-height:94vh;overflow:auto}dialog::backdrop{background:#000b;backdrop-filter:blur(6px)}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}img{display:block;width:100%;max-height:48vh;object-fit:contain;background:#050909;border-radius:12px;margin-top:12px}progress{width:100%;accent-color:#64ffa9}.center{text-align:center}.big{font: bold clamp(90px,32vw,220px)/1 Georgia;color:#ffdb92}.party{position:fixed;top:-20px;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important}}
+</style>
+<header><button id="logo" aria-label="FRIENDSHIP.exe">FRIENDSHIP.exe</button><button id="sound">♪ Music OFF</button></header>
+<main>
+<section id="boot">
+  <p class="tag">01 / BIRTHDAY SIMULATION</p><pre id="terminal"></pre>
+  <button id="enter">Enter system →</button>
+</section>
+<section id="lock" hidden class="panel">
+  <p class="tag">02 / SECRET ACCESS</p><h2>Restricted Access</h2>
+  <p class="gold">Hint: Tera nickname. P se start hota hai 😉</p>
+  <form id="form"><input id="code" aria-label="Secret code" placeholder="Secret code" maxlength="30" autocomplete="off"> <button>Unlock</button></form>
+  <p id="error" role="status"></p>
+</section>
+<section id="intro" hidden class="panel">
+  <p class="tag">03 / ACCESS GRANTED</p><h2 class="gold">Chirag...</h2>
+  <p>Birthday wish toh message mein bhi bhej sakta tha. Par is baar socha, tujhe hamari gallery mein ek chakkar lagwa doon.</p>
+  <p>Das photos hain. Kuch mein hum hero ban rahe hain, kuch mein bas hum hain. Aur last file? Woh tere liye hai.</p>
+  <button id="vaultBtn">Chal Pudi, vault khol →</button>
+</section>
+<section id="vault" hidden>
+  <p class="tag">04 / CHIRAG ONLY</p><div class="top"><h2>Memory Vault</h2><button id="star" aria-label="Hidden surprise">✦</button></div>
+  <p id="count"></p><progress id="progress" max="10" value="0"></progress>
+  <p id="vaultNote" role="status"></p><div class="grid" id="grid"></div>
+  <button id="dont">DO NOT PRESS</button> <button id="reportBtn" hidden>Run Friendship Analysis →</button>
+</section>
+<section id="report" hidden class="panel">
+  <p class="tag">05 / SCAN COMPLETE</p><h2>Friendship Report</h2>
+  <p>Subject: <b>Chirag aka Pudi</b><br>Status: <b class="gold">Legendary</b></p>
+  <p>Hero pose confidence: 100%<br>Camera ke saamne seriousness: 97%<br>Dosti ka bharosa: 100%</p>
+  <p>Final verdict: Ek frame, do hero. Apni dosti ka koi replacement nahi. ❤️</p>
+  <button id="finalBtn">Open the final file →</button>
+</section>
+<section id="finale" hidden class="center">
+  <div id="countdown" class="big" aria-live="polite"></div>
+  <div id="wish" hidden class="panel">
+    <p class="tag">06 / FINAL FILE UNLOCKED</p><h1 class="gold">Happy Birthday, Chirag!</h1>
+    <button id="candle">🕯️ Make a wish · Tap to blow</button>
+    <p><b>Happy Birthday, Pudi! ❤️</b></p>
+    <p>In photos ko dekh ke ek baat samajh aayi: kaafi cheezein badal gayi hain, par tere saath photo mein hero banne ki koshish abhi tak nahi gayi. 😄</p>
+    <p>Mazak alag, teri dosti mere liye bahut matter karti hai. Tere saath simple se din bhi yaad reh jaate hain. Aur jo baatein main sabko nahi bol pata, woh tujhse bolna aasaan lagta hai.</p>
+    <p>Khush reh, apna khayal rakh, aur is saal jo tu dil se chahta hai, uske aur kareeb pahunche. Agli baar milenge toh ek nayi photo pakki. Is baar hans bhi dena.</p>
+    <p class="gold"><b>Aapka Best Friend</b></p>
+    <button id="gallery">View memories</button> <button id="replay">↻ Replay</button>
+  </div>
+</section>
+</main>
+<dialog id="memory"><div class="top"><span class="tag" id="label"></span><button id="close">✕</button></div><div id="challenge"></div><div id="photo" hidden><img id="pic" alt=""><p id="missing" hidden>Photo nahi mili. GitHub par JPG ka naam check karo.</p><h2 id="title"></h2><p id="caption"></p><button id="next">Next →</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const photos=[
+['148778','Red aur green','Peechhe poori bheed, aage hum laal aur hare mein apna frame bana rahe hain. Gallery kholo toh nazar yahin rukti hai.'],
+['148774','Khidki wali selfie','Peechhe naqshi wali khidki aur aage hamare itne serious chehre, jaise koi badi announcement hone wali ho. 😄'],
+['148776','Checks aur sweatshirt','Ek taraf checks, ek taraf sweatshirt. Dono ka style alag, par ek frame mein apni vibe bilkul sahi.'],
+['148775','Same selfie, doosra frame','Haan, wahi red-green selfie. Do versions rakhe hain. Kuch photos delete karne ka mann hi nahi karta.'],
+['148773','Poster pose','Baahen cross, chehre pe confidence. Gaadi ke saamne aisi pose di jaise apni film ka poster shoot chal raha ho. 😂'],
+['148781','Chashme ON','Dono ke shades ON. Ek ka sweatshirt, doosre ke golden buttons. Dress code alag, swag barabar. 😎'],
+['148771','Hare darwaze ke paas','Hara darwaza, dono ke checks aur railing pe tik ke pose. Photo ke liye aur kya chahiye?'],
+['148770','Pose same, side change','Is baar side badli, par haath cross karna nahi bhoole. Lagta hai ye apni official duo pose hai.'],
+['148772','Matching bina planning','Upar black aur maroon, neeche dono ki light pants. Photo dekh ke toh lagta hai planning ki thi. 😄'],
+['148780','Kandhe pe haath','Kandhe pe haath aur ek simple si photo. Apni dosti ke baare mein bolne ko bahut kuch hai, par ye photo aadha kaam kar deti hai. ❤️']
+];
+const eggs=['Smile detect nahi hui. Pose 100% serious. 😂','Duplicate selfie mili. Dil ne bola: dono rakh.','Ek hi frame mein do hero. Record pakka. 😎'];
+let unlocked=0,finished=false,wrong=0,presses=0,bootTimer,logoTaps=0,logoTimer;
+function show(id){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);window.scrollTo(0,0)}
+function boot(){
+ show('boot');$('terminal').textContent='';clearInterval(bootTimer);
+ const log=['> Opening memory archive...','> Recipient confirmed: CHIRAG','> Alias on file: P***','> 10 memories loaded. One final file sealed.','> Warning: thoda emotional ho sakta hai.'];
+ let i=0;bootTimer=setInterval(()=>{if(i<log.length)$('terminal').textContent+=log[i++]+'
+';else clearInterval(bootTimer)},400);
+}
+$('enter').onclick=()=>{clearInterval(bootTimer);show('lock');$('code').focus()};
+$('form').onsubmit=e=>{e.preventDefault();if($('code').value.trim().toLowerCase()==='pudi'){show('intro')}else{$('error').textContent=++wrong>=3?'Ek aur hint: P _ _ I':'Access denied. Phir se try kar 😄';$('code').select()}};
+$('vaultBtn').onclick=()=>{draw();show('vault')};
+function draw(){
+ $('count').textContent=`${unlocked} / ${photos.length} memories unlocked`;
+ $('progress').value=unlocked;$('grid').replaceChildren();
+ photos.forEach((p,i)=>{const b=document.createElement('button');b.className='slot '+(i<unlocked?'open':i===unlocked?'next':'');b.textContent=i<unlocked?p[1]:`FILE ${String(i+1).padStart(2,'0')} ${i===unlocked?'◈':'🔒'}`;b.onclick=()=>i<=unlocked?openFile(i):note('Pehle FILE '+String(unlocked+1).padStart(2,'0')+' kholo 😏');$('grid').append(b)});
+ $('reportBtn').hidden=unlocked<photos.length;$('reportBtn').textContent=finished?'Back to celebration →':'Run Friendship Analysis →';
+}
+function note(t){$('vaultNote').textContent=t}
+function openFile(i){
+ const p=photos[i],d=$('memory'),box=$('challenge');$('label').textContent='MEMORY '+String(i+1).padStart(2,'0');
+ box.replaceChildren();box.hidden=false;$('photo').hidden=true;if(!d.open)d.showModal();d.scrollTop=0;
+ function reveal(){
+  if(i===unlocked){unlocked++;draw();if(unlocked%3===0)note(eggs[unlocked/3-1])}
+  box.hidden=true;$('photo').hidden=false;$('title').textContent=p[1];$('caption').textContent=p[2];
+  $('pic').hidden=false;$('missing').hidden=true;$('pic').alt=p[1];$('pic').src='./'+p[0]+'.jpg';
+  $('next').textContent=i+1<photos.length?'Next memory →':finished?'Back to vault':'Vault complete →';
+  $('next').onclick=()=>i+1<photos.length?openFile(i+1):d.close();d.scrollTop=0;
+ }
+ if(i<unlocked){reveal();return}
+ const messages=['File decrypt karo.','Lock todne ke liye 5 baar tap karo.','Slider poora right le jao.','Ek secret layer hai. Isko hatao.','Seal kholne ke liye 3 baar tap karo.'];
+ const prompt=document.createElement('p');prompt.textContent=messages[i%5];box.append(prompt);
+ if(i%5===2){const r=document.createElement('input');r.type='range';r.value=0;r.setAttribute('aria-label','Slide to unlock');r.oninput=()=>{if(+r.value>=97)reveal()};box.append(r);return}
+ let left=i%5===1?5:i%5===4?3:1;const b=document.createElement('button');
+ const names=['Decrypt file','Tap to crack','Slide','Reveal secret layer','Break seal'];b.textContent=names[i%5];
+ b.onclick=()=>{if(--left===0)reveal();else b.textContent=`${names[i%5]} · ${left} left`};box.append(b);
+}
+$('pic').onerror=()=>{$('pic').hidden=true;$('missing').hidden=false};
+$('close').onclick=()=>$('memory').close();
+$('star').onclick=()=>note('✦ Secret: Kuch photos samajhne ke liye caption ki zaroorat hi nahi hoti.');
+$('dont').onclick=()=>{note(['Bola tha na, mat dabao 😑','Phir daba diya? 😂','Theek hai, party shuru!'][presses++%3]);if(presses%3===0)confetti()};
+$('logo').onclick=()=>{clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoTaps=0,1800);if(++logoTaps===5){logoTaps=0;const m=document.createElement('div');m.className='panel';m.textContent='Secret unlocked: Tu meri life ke important logon mein se ek hai. Kisi ko batana mat. 🤫';$('logo').after(m);setTimeout(()=>m.remove(),3500)}};
+$('reportBtn').onclick=()=>show(finished?'finale':'report');
+$('finalBtn').onclick=()=>{
+ show('finale');$('wish').hidden=true;let n=5;$('countdown').textContent=n;
+ const timer=setInterval(()=>{if(--n>0){$('countdown').textContent=n;return}clearInterval(timer);$('countdown').textContent='';$('wish').hidden=false;finished=true;confetti()},1000);
+};
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(let i=0;i<70;i++){const p=document.createElement('i');p.className='party';p.style.cssText=`left:${Math.random()*100}vw;background:${['#64ffa9','#ffdb92','#ff7fb5','#fff'][i%4]};width:8px;height:12px;animation-delay:${Math.random()*.8}s;--x:${Math.random()*180-90}px`;document.body.append(p);setTimeout(()=>p.remove(),4000)}
+}
+$('candle').onclick=()=>{$('candle').textContent='✨ Wish saved. Kisi ko batana mat!';confetti()};
+$('gallery').onclick=()=>{draw();show('vault')};
+$('replay').onclick=()=>{unlocked=0;finished=false;wrong=0;presses=0;$('vaultNote').textContent='';$('error').textContent='';$('code').value='';$('candle').textContent='🕯️ Make a wish · Tap to blow';boot()};
+let audio,loop,music=false;
+$('sound').onclick=async()=>{
+ if(music){music=false;clearInterval(loop);audio.suspend();$('sound').textContent='♪ Music OFF';return}
+ try{audio ||= new (window.AudioContext||window.webkitAudioContext)();await audio.resume();music=true;$('sound').textContent='♪ Music ON';
+ let j=0;const notes=[220,329.63,261.63,392,196,293.66,246.94,329.63];
+ function play(){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.frequency.value=notes[j++%notes.length];g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.035,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.65);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.7)}
+ play();loop=setInterval(play,510);
+ }catch{$('sound').textContent='♪ Music unavailable'}
+};
+boot();
+</script>
+</html>
